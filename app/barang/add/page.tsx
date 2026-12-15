@@ -1,42 +1,79 @@
+"use client";
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Section } from 'lucide-react';
-import React from 'react'
+import axios from 'axios';
+import React, { useState } from 'react'
 
 export default function AddPage() {
-    return (
+    //buat react hook "useState" untuk menampung data inputan
+    const [kodeBarang, setKodeBarang] = useState("");
+    const [namaBarang, setNamaBarang] = useState("");
+    const [hargaBarang, setHargaBarang] = useState("");
+    const [stokBarang, setStokBarang] = useState("");
+    const [keteranganBarang, setKeteranganBarang] = useState("");
+    
+    //buat fungsi untuk simpan data 
+    const handleSave = () => {
+        // alert(kodeBarang + " " + namaBarang + " " + hargaBarang + " " + stokBarang + " " + keteranganBarang);
+        axios.post("http://localhost:3000/api/barang",{
+            kode: kodeBarang, 
+            nama: namaBarang, 
+            harga: Number(hargaBarang), 
+            stok: Number(stokBarang), 
+            keterangan: keteranganBarang
+        }) 
+        .then((response) => {
+            console.log(response.data.message);
+            alert("Data berhasil disimpan");
+        })
+        .catch((error) => {
+            console.error(error.response.data.message);
+            alert("Data gagal disimpan");
+        });
+    };
+    return (    
         <>
             <div>Halaman Tambah Barang</div>
                 <section className="grid lg-grid-cols-2 gap-4">
                     <section className="flex flex-col gap-1">
                         <label>Kode Barang</label>
-                        <Input placeholder="isi kode barang" className="focus visible:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" />
+                        <Input placeholder="isi kode barang" className="focus visible:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" 
+                        onChange={(e) => setKodeBarang(e.target.value)}
+                        />
                     </section>  
 
                     <section className="flex flex-col gap-1">
                         <label>Nama Barang</label>
-                        <Input placeholder="isi nama barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" />
+                        <Input placeholder="isi nama barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" 
+                        onChange={(e) => setNamaBarang(e.target.value)}
+                        />
                     </section>
 
                     <section className="flex flex-col gap-1">
                         <label>harga</label>
-                        <Input placeholder="isi harga barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" />
+                        <Input placeholder="isi harga barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" 
+                        onChange={(e) => setHargaBarang(e.target.value)}
+                        />
                     </section>
 
                     <section className="flex flex-col gap-1">
                         <label>stok</label>
-                        <Input placeholder="isi stok barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" />
+                        <Input placeholder="isi stok barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" 
+                        onChange={(e) => setStokBarang(e.target.value)}
+                        />
                     </section>
 
                     <section className="flex flex-col gap-1">
                         <label>Keterangan</label>
-                        <Input placeholder="isi keterangan barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" />
+                        <Input placeholder="isi keterangan barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" 
+                        onChange={(e) => setKeteranganBarang(e.target.value)}
+                        />
                     </section>
                 </section>
 
             {/* area untuk tombol simpan */}
             <section className="mt-4 flex gap-4 sm:justify-start justify-center">
-                <Button className="w-30 bg-emerald-600 hover:bg-emerald-800 rounded-md cursor-pointer py-5!">Simpan</Button>
+                <Button className="w-30 bg-emerald-600 hover:bg-emerald-800 rounded-md cursor-pointer py-5!" onClick={handleSave}>Simpan</Button>
                 <Button variant="outline" className="w-30 border-slate-600 hover:bg-slate-400 rounded-md cursor-pointer py-5!">Batal</Button>
             </section>
         </>
