@@ -25,7 +25,7 @@ export default function ViewPage() {
     useEffect(() => {
         const getBarang = async () => {
             const response = await axios.get(
-                "http://localhost:3000/api/barang"
+                "http://localhost:3001/api/barang"
             );
 
             // console.log(response.data.data);

@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import axios from 'axios';
 import React, { useState } from 'react'
+import { toast } from 'sonner';
 
 export default function AddPage() {
     //buat react hook "useState" untuk menampung data inputan
@@ -24,11 +25,22 @@ export default function AddPage() {
         }) 
         .then((response) => {
             console.log(response.data.message);
-            alert("Data berhasil disimpan");
+            toast.success("Data berhasil disimpan",{
+                position: "top-right", 
+                style:{backgroundColor: "a51C31"},
+                classNames: {
+                    title: "text-white font-bold",
+                    // description: "text-white", 
+                    icon: "text-white",
+                    },
+            });
         })
         .catch((error) => {
-            console.error(error.response.data.message);
-            alert("Data gagal disimpan");
+            console.error("Gagal menyimpan data barang:", error);
+            const message = axios.isAxiosError(error)
+                ? error.response?.data?.message
+                : undefined;
+            toast.error(message ?? "Data gagal disimpan");
         });
     };
     return (    
@@ -41,7 +53,6 @@ export default function AddPage() {
                         onChange={(e) => setKodeBarang(e.target.value)}
                         />
                     </section>  
-
                     <section className="flex flex-col gap-1">
                         <label>Nama Barang</label>
                         <Input placeholder="isi nama barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" 

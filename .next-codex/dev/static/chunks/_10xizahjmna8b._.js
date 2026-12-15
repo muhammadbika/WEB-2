@@ -11,9 +11,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/ui/input.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/axios/lib/axios.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/sonner/dist/index.mjs [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 "use client";
+;
 ;
 ;
 ;
@@ -27,20 +29,32 @@ function AddPage() {
     const [stokBarang, setStokBarang] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
     const [keteranganBarang, setKeteranganBarang] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
     //buat fungsi untuk simpan data 
-    const handleSave = ()=>{
-        // alert(kodeBarang + " " + namaBarang + " " + hargaBarang + " " + stokBarang + " " + keteranganBarang);
-        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].post("http://localhost:3000/api/barang", {
-            kode: kodeBarang,
-            nama: namaBarang,
-            harga: Number(hargaBarang),
-            stok: Number(stokBarang),
-            keterangan: keteranganBarang
-        }).then((response)=>{
-            console.log(response.data.message);
-            alert("Data berhasil disimpan");
-        }).catch((error)=>{
-            console.error(error.response.data.message);
-            alert("Data gagal disimpan");
+    const handleSave = async ()=>{
+        let response;
+        try {
+            response = await __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].post("http://localhost:3000/api/barang", {
+                kode: kodeBarang,
+                nama: namaBarang,
+                harga: Number(hargaBarang),
+                stok: Number(stokBarang),
+                keterangan: keteranganBarang
+            });
+        } catch (error) {
+            console.error("Gagal menyimpan data barang:", error);
+            const message = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].isAxiosError(error) ? error.response?.data?.message : undefined;
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].error(message ?? "Data gagal disimpan");
+            return;
+        }
+        console.log(response.data.message);
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["toast"].success(response.data.message ?? "Data berhasil disimpan", {
+            position: "top-right",
+            style: {
+                backgroundColor: "#a51c31"
+            },
+            classNames: {
+                title: "text-white font-bold",
+                icon: "text-white"
+            }
         });
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -49,7 +63,7 @@ function AddPage() {
                 children: "Halaman Tambah Barang"
             }, void 0, false, {
                 fileName: "[project]/app/barang/add/page.tsx",
-                lineNumber: 36,
+                lineNumber: 49,
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -62,7 +76,7 @@ function AddPage() {
                                 children: "Kode Barang"
                             }, void 0, false, {
                                 fileName: "[project]/app/barang/add/page.tsx",
-                                lineNumber: 39,
+                                lineNumber: 52,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -71,13 +85,13 @@ function AddPage() {
                                 onChange: (e)=>setKodeBarang(e.target.value)
                             }, void 0, false, {
                                 fileName: "[project]/app/barang/add/page.tsx",
-                                lineNumber: 40,
+                                lineNumber: 53,
                                 columnNumber: 25
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/barang/add/page.tsx",
-                        lineNumber: 38,
+                        lineNumber: 51,
                         columnNumber: 21
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -87,7 +101,7 @@ function AddPage() {
                                 children: "Nama Barang"
                             }, void 0, false, {
                                 fileName: "[project]/app/barang/add/page.tsx",
-                                lineNumber: 46,
+                                lineNumber: 58,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -96,13 +110,13 @@ function AddPage() {
                                 onChange: (e)=>setNamaBarang(e.target.value)
                             }, void 0, false, {
                                 fileName: "[project]/app/barang/add/page.tsx",
-                                lineNumber: 47,
+                                lineNumber: 59,
                                 columnNumber: 25
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/barang/add/page.tsx",
-                        lineNumber: 45,
+                        lineNumber: 57,
                         columnNumber: 21
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -112,7 +126,7 @@ function AddPage() {
                                 children: "harga"
                             }, void 0, false, {
                                 fileName: "[project]/app/barang/add/page.tsx",
-                                lineNumber: 53,
+                                lineNumber: 65,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -121,13 +135,13 @@ function AddPage() {
                                 onChange: (e)=>setHargaBarang(e.target.value)
                             }, void 0, false, {
                                 fileName: "[project]/app/barang/add/page.tsx",
-                                lineNumber: 54,
+                                lineNumber: 66,
                                 columnNumber: 25
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/barang/add/page.tsx",
-                        lineNumber: 52,
+                        lineNumber: 64,
                         columnNumber: 21
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -137,7 +151,7 @@ function AddPage() {
                                 children: "stok"
                             }, void 0, false, {
                                 fileName: "[project]/app/barang/add/page.tsx",
-                                lineNumber: 60,
+                                lineNumber: 72,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -146,13 +160,13 @@ function AddPage() {
                                 onChange: (e)=>setStokBarang(e.target.value)
                             }, void 0, false, {
                                 fileName: "[project]/app/barang/add/page.tsx",
-                                lineNumber: 61,
+                                lineNumber: 73,
                                 columnNumber: 25
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/barang/add/page.tsx",
-                        lineNumber: 59,
+                        lineNumber: 71,
                         columnNumber: 21
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -162,7 +176,7 @@ function AddPage() {
                                 children: "Keterangan"
                             }, void 0, false, {
                                 fileName: "[project]/app/barang/add/page.tsx",
-                                lineNumber: 67,
+                                lineNumber: 79,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -171,19 +185,19 @@ function AddPage() {
                                 onChange: (e)=>setKeteranganBarang(e.target.value)
                             }, void 0, false, {
                                 fileName: "[project]/app/barang/add/page.tsx",
-                                lineNumber: 68,
+                                lineNumber: 80,
                                 columnNumber: 25
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/barang/add/page.tsx",
-                        lineNumber: 66,
+                        lineNumber: 78,
                         columnNumber: 21
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/barang/add/page.tsx",
-                lineNumber: 37,
+                lineNumber: 50,
                 columnNumber: 17
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -195,7 +209,7 @@ function AddPage() {
                         children: "Simpan"
                     }, void 0, false, {
                         fileName: "[project]/app/barang/add/page.tsx",
-                        lineNumber: 76,
+                        lineNumber: 88,
                         columnNumber: 17
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -204,19 +218,19 @@ function AddPage() {
                         children: "Batal"
                     }, void 0, false, {
                         fileName: "[project]/app/barang/add/page.tsx",
-                        lineNumber: 77,
+                        lineNumber: 89,
                         columnNumber: 17
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/barang/add/page.tsx",
-                lineNumber: 75,
+                lineNumber: 87,
                 columnNumber: 13
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/barang/add/page.tsx",
-        lineNumber: 35,
+        lineNumber: 48,
         columnNumber: 9
     }, this);
 }
