@@ -12,6 +12,23 @@ export default function AddPage() {
     const [hargaBarang, setHargaBarang] = useState("");
     const [stokBarang, setStokBarang] = useState("");
     const [keteranganBarang, setKeteranganBarang] = useState("");
+
+    //buat format ribuan
+    const formatRupiah = (angka: number) => {
+        return new Intl.NumberFormat("id-ID",{
+            // style: "currency",
+            // currency: "IDR",
+        }).format(angka);
+        
+    }
+
+    //buat fungsi untuk handle input harga barang agar otomatis hanya angka
+    const handleHargaBarang = (e: React.ChangeEvent<HTMLInputElement>) => {
+        //buat variable untuk menampung value inputan
+        const value = e.target.value.replace(/[^0-9,.]/g, "");
+        //simpan value ke state setHarga
+        setHargaBarang(value);
+    }
     
     //buat fungsi untuk simpan data 
     const handleSave = () => {
@@ -63,7 +80,8 @@ export default function AddPage() {
                     <section className="flex flex-col gap-1">
                         <label>harga</label>
                         <Input placeholder="isi harga barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" 
-                        onChange={(e) => setHargaBarang(e.target.value)}
+                        onChange={handleHargaBarang}
+                        value={hargaBarang}
                         />
                     </section>
 
