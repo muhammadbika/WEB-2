@@ -1,4 +1,6 @@
 {
+  "/api/barang/route": "app/api/barang/route.js",
   "/barang/add/page": "app/barang/add/page.js",
+  "/barang/view/page": "app/barang/view/page.js",
   "/page": "app/page.js"
 }

@@ -25,7 +25,7 @@ export default function ViewPage() {
     useEffect(() => {
         const getBarang = async () => {
             const response = await axios.get(
-                "http://localhost:3001/api/barang"
+                "http://localhost:3000/api/barang"
             );
 
             // console.log(response.data.data);
@@ -77,12 +77,12 @@ export default function ViewPage() {
                         </TableRow>
                     ))}
                 </TableBody>
-                {/* <TableFooter>
+                <TableFooter>
                     <TableRow>
                         <TableCell colSpan={3}>Total</TableCell>
                         <TableCell className="text-right">$2,500.00</TableCell>
                     </TableRow>
-                </TableFooter> */}
+                </TableFooter>
             </Table>
         </>
     );

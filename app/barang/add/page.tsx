@@ -10,11 +10,12 @@ export default function AddPage() {
     const [kodeBarang, setKodeBarang] = useState("");
     const [namaBarang, setNamaBarang] = useState("");
     const [hargaBarang, setHargaBarang] = useState("");
+    const [hargaBarangRaw, setHargaBarangRaw] = useState(0);
     const [stokBarang, setStokBarang] = useState("");
     const [keteranganBarang, setKeteranganBarang] = useState("");
 
     //buat format ribuan
-    const formatRupiah = (angka: number) => {
+    const formatRibuan = (angka: number) => {
         return new Intl.NumberFormat("id-ID",{
             // style: "currency",
             // currency: "IDR",
@@ -25,10 +26,20 @@ export default function AddPage() {
     //buat fungsi untuk handle input harga barang agar otomatis hanya angka
     const handleHargaBarang = (e: React.ChangeEvent<HTMLInputElement>) => {
         //buat variable untuk menampung value inputan
-        const value = e.target.value.replace(/[^0-9,.]/g, "");
+        const value = e.target.value.replace(/[^0-9]/g, "");
+        //simpan harga raw 
+        setHargaBarangRaw(Number(value));
         //simpan value ke state setHarga
-        setHargaBarang(value);
+        setHargaBarang(formatRibuan(Number(value)));
     }
+
+    const handleStokBarang = (e: React.ChangeEvent<HTMLInputElement>) => {
+        //buat variable untuk menampung value inputan
+        const value = e.target.value.replace(/[^0-9]/g, "");
+        //simpan value ke state setStok
+        setStokBarang(formatRibuan(Number(value)));
+    }
+
     
     //buat fungsi untuk simpan data 
     const handleSave = () => {
@@ -36,7 +47,7 @@ export default function AddPage() {
         axios.post("http://localhost:3000/api/barang",{
             kode: kodeBarang, 
             nama: namaBarang, 
-            harga: Number(hargaBarang), 
+            harga: hargaBarangRaw, 
             stok: Number(stokBarang), 
             keterangan: keteranganBarang
         }) 
@@ -88,7 +99,8 @@ export default function AddPage() {
                     <section className="flex flex-col gap-1">
                         <label>stok</label>
                         <Input placeholder="isi stok barang" className="focus:bg-amber-300 focus:outline-none focus:ring-50 focus:shadow-sky-900" 
-                        onChange={(e) => setStokBarang(e.target.value)}
+                        onChange={handleStokBarang}
+                        value={stokBarang}
                         />
                     </section>
 
